@@ -1,0 +1,56 @@
+.post {
+  margin: 0 auto 42px auto;
+  max-width: var(--container-width);
+}
+
+.post :global(.post-title) {
+  margin: 0;
+}
+
+.post a {
+  color: #dc2a2a;
+  display: inline-block;
+}
+
+.post a > h2 {
+  margin: 0;
+  color: #dc2a2a;
+}
+
+.post a:hover,
+.post a h2:hover {
+  color: #aa0000;
+}
+
+.info {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.post img {
+  max-width: 100%;
+}
+
+/* Replaces gatsby-remark-images' maxWidth: 590 */
+.post :global(.post-body) img {
+  max-width: min(590px, 100%);
+  display: block;
+  margin: 0 auto;
+}
+
+.post ul {
+  margin-bottom: 32px;
+}
+
+.post ul li {
+  margin-bottom: 16px;
+}
+
+.share {
+  margin-top: 42px;
+}
+
+.share > a {
+  margin-right: 8px;
+}
