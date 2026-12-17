@@ -23,6 +23,9 @@ export const metadata = {
   alternates: {
     types: { 'application/rss+xml': '/rss.xml' },
   },
+  other: {
+    'fediverse:creator': site.social.mastodon,
+  },
 }
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID

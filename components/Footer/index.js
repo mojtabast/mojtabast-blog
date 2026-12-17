@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { site } from '@/lib/site'
 import ThemeSwitch from '@/components/ThemeSwitch'
 import styles from './Footer.module.css'
 
@@ -26,6 +27,15 @@ const Footer = () => {
             rel="noopener noreferrer"
           >
             توییتر
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.social.mastodonUrl}
+            target="_blank"
+            rel="me noopener noreferrer"
+          >
+            ماستودون
           </a>
         </li>
         <li>
