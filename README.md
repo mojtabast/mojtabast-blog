@@ -14,7 +14,6 @@ npm run build   # static site in out/
 npm start       # serve out/ locally
 ```
 
-Set `NEXT_PUBLIC_GA_ID=G-XXXXXXX` (in `.env.local` or on the host) to enable Google Analytics.
 
 ## Writing posts
 
@@ -34,6 +33,3 @@ path: '/post-url'
 // numbers in {} highlight those lines
 ```
 ~~~
-
-- **`.md`**: plain Markdown (GFM). Inline HTML works.
-- **`.mdx`**: Markdown plus JSX. Components listed in `components/mdx/index.js` (for example `<Callout>`) can be used without importing them. In MDX, `{`, `}` and `<` in prose must be escaped, and HTML must be valid JSX (`className`, self-closing tags).

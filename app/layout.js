@@ -1,4 +1,4 @@
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleTagManager } from '@next/third-parties/google'
 import { Vazirmatn } from 'next/font/google'
 
 import { site } from '@/lib/site'
@@ -28,7 +28,7 @@ export const metadata = {
   },
 }
 
-const gaId = process.env.NEXT_PUBLIC_GA_ID
+const isProd = process.env.NODE_ENV === 'production'
 
 const vazirmatn = Vazirmatn({
   subsets: ['arabic', 'latin'],
@@ -49,7 +49,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>{children}</body>
-      {gaId && <GoogleAnalytics gaId={gaId} />}
+      {isProd && <GoogleTagManager gtmId={site.gtmId} />}
     </html>
   )
 }
