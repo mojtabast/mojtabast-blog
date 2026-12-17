@@ -1,9 +1,13 @@
 .footer {
-  max-width: 560px;
-  padding: 0.5rem;
-  border-top: 1px solid #eee;
+  max-width: var(--container-width);
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--border);
   margin: auto;
   margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .footer ul {
@@ -12,15 +16,15 @@
   margin: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .footer ul > li > a {
   display: block;
   padding: 0.5rem;
-  color: #777;
+  color: var(--text-muted);
 }
 
 .footer ul > li > a:hover {
-  color: #dc2a2a;
+  color: var(--accent);
 }

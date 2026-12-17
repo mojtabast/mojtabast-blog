@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
   margin-bottom: 2rem;
 }
 
@@ -24,9 +24,13 @@
 .nav ul > li > a {
   display: block;
   padding: 0.5rem;
-  color: #777;
+  color: var(--text-muted);
+}
+
+.nav img {
+  filter: var(--logo-filter);
 }
 
 .nav ul > li > a:hover {
-  color: #dc2a2a;
+  color: var(--accent);
 }
