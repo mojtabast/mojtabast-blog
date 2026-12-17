@@ -14,7 +14,7 @@ const Post = ({ data, isFull = true, children }) => {
   const { timeToRead, path, title } = data
   const postLink = site.siteUrl + path
   const share = {
-    twitter: `https://twitter.com/intent/tweet?url=${postLink}&text=${title}&via=mojtabast_fa`,
+    twitter: `https://twitter.com/intent/tweet?url=${postLink}&text=${title}&via=mojtabast`,
     facebook: `https://www.facebook.com/sharer.php?u=${postLink}`,
     telegram: `tg://msg_url?url=${postLink}&text=${title}`,
   }

@@ -21,7 +21,7 @@ const Footer = () => {
         </li>
         <li>
           <a
-            href="https://twitter.com/mojtabast_fa"
+            href="https://twitter.com/mojtabast"
             target="_blank"
             rel="noopener noreferrer"
           >

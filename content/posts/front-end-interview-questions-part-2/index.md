@@ -53,7 +53,7 @@ Person.prototype.whoiam = function() {
 };
 
 // اینجا دو تا اینستنس از فانکشن پایمون گرفتم.
-let Mojtaba = new Person("Mojtaba Espari Pour", "mojtabast_fa");
+let Mojtaba = new Person("Mojtaba Espari Pour", "mojtabast");
 let Houshang = new Person("Houshang Ebtehaj", "test");
 
 // اینجا یک متدی رو به اینستنس مجتبی اضافه کردم که توش داره
@@ -63,7 +63,7 @@ Mojtaba.printTwitter = function() {
 };
 
 // خروجی خط پایین به این صورت میشه:
-// My twitter account is https://twitter.com/mojtabast_fa
+// My twitter account is https://twitter.com/mojtabast
 Mojtaba.printTwitter();
 
 ```
