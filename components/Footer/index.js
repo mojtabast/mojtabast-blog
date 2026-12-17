@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import ThemeSwitch from '@/components/ThemeSwitch'
 import styles from './Footer.module.css'
 
 const Footer = () => {
@@ -37,6 +38,7 @@ const Footer = () => {
           </a>
         </li>
       </ul>
+      <ThemeSwitch />
     </footer>
   )
 }

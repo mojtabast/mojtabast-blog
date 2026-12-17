@@ -8,23 +8,23 @@
 }
 
 .post a {
-  color: #dc2a2a;
+  color: var(--accent);
   display: inline-block;
 }
 
 .post a > h2 {
   margin: 0;
-  color: #dc2a2a;
+  color: var(--accent);
 }
 
 .post a:hover,
 .post a h2:hover {
-  color: #aa0000;
+  color: var(--accent-hover);
 }
 
 .info {
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-subtle);
   margin: 0.5rem 0 1rem 0;
 }
 

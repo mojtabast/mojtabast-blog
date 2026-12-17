@@ -1,6 +1,6 @@
 .callout {
-  border-right: 4px solid #dc2a2a;
-  background: #fdf3f3;
+  border-right: 4px solid var(--accent);
+  background: var(--callout-bg);
   padding: 1rem 1.25rem;
   border-radius: 6px;
   margin-bottom: 2rem;

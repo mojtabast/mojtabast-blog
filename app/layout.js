@@ -2,6 +2,7 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 import { Vazirmatn } from 'next/font/google'
 
 import { site } from '@/lib/site'
+import { themeInitScript } from '@/lib/theme'
 import './globals.css'
 
 export const metadata = {
@@ -34,7 +35,16 @@ const vazirmatn = Vazirmatn({
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fa" dir="rtl" className={vazirmatn.variable}>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={vazirmatn.variable}
+      // The theme script sets data-theme before React hydrates.
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>{children}</body>
       {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
