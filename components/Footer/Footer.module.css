@@ -1,0 +1,26 @@
+.footer {
+  max-width: 560px;
+  padding: 0.5rem;
+  border-top: 1px solid #eee;
+  margin: auto;
+  margin-top: 2rem;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer ul > li > a {
+  display: block;
+  padding: 0.5rem;
+  color: #777;
+}
+
+.footer ul > li > a:hover {
+  color: #dc2a2a;
+}

@@ -53,10 +53,13 @@ typings/
 
 # dotenv environment variables file
 .env
+.env*.local
 
-# gatsby files
-.cache/
-public
+# next.js
+.next/
+out/
+next-env.d.ts
+public/posts/
 
 # Mac files
 .DS_Store
@@ -67,3 +70,7 @@ yarn-error.log
 .pnp.js
 # Yarn Integrity file
 .yarn-integrity
+
+# Vercel
+.vercel
+.env*

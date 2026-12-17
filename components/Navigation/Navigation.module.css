@@ -1,0 +1,32 @@
+.nav {
+  margin: auto;
+  max-width: var(--container-width);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 2rem;
+}
+
+.logoName {
+  font-weight: bold;
+}
+
+.nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nav ul > li > a {
+  display: block;
+  padding: 0.5rem;
+  color: #777;
+}
+
+.nav ul > li > a:hover {
+  color: #dc2a2a;
+}
