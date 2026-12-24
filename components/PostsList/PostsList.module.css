@@ -1,0 +1,11 @@
+.posts {
+  display: grid;
+  gap: var(--post-gap);
+  margin: var(--under-header) 0 4.5rem;
+}
+
+@media (max-width: 760px) {
+  .posts {
+    margin-bottom: 3.25rem;
+  }
+}
