@@ -1,36 +1,48 @@
-.nav {
-  margin: auto;
-  max-width: var(--container-width);
-  padding: 1rem;
+.header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 2rem;
+  gap: 1.5rem;
+  line-height: 1.5;
 }
 
-.logoName {
-  font-weight: bold;
-}
-
-.nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.brand {
   display: flex;
   align-items: center;
+  gap: 0.55em;
+  font-size: var(--brand);
+  font-weight: var(--bold);
+  text-decoration: none;
 }
 
-.nav ul > li > a {
+.brand:hover {
+  color: inherit;
+  background: none;
+}
+
+.logo {
   display: block;
-  padding: 0.5rem;
-  color: var(--text-muted);
+  width: auto;
+  height: 2.75rem;
 }
 
-.nav img {
-  filter: var(--logo-filter);
+.nav {
+  display: flex;
+  gap: 1.4em;
+  font-size: var(--small);
+  font-weight: var(--semibold);
 }
 
-.nav ul > li > a:hover {
-  color: var(--accent);
+.nav a {
+  padding: 0.5rem 0;
+}
+
+.nav a[aria-current='page'] {
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .logo {
+    height: 2.5rem;
+  }
 }

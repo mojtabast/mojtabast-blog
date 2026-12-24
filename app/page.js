@@ -8,10 +8,8 @@ export default async function IndexPage() {
 
   return (
     <>
-      <Navigation />
-      <div className="page-content">
-        <PostsList posts={posts} />
-      </div>
+      <Navigation isBlogPage />
+      <PostsList posts={posts} />
       <Footer />
     </>
   )

@@ -1,0 +1,216 @@
+.outline {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 calc(-1 * var(--edge)) 1.625rem;
+  padding: 0 var(--edge) 0.75rem;
+  background: var(--paper);
+}
+
+.outline summary {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  min-height: 54px;
+  padding-bottom: var(--dot);
+  font-size: var(--small);
+  line-height: 1.7;
+  font-weight: var(--semibold);
+  list-style: none;
+  cursor: pointer;
+  background: repeating-linear-gradient(
+      270deg,
+      var(--ink) 0 var(--dot),
+      transparent var(--dot) calc(2 * var(--dot))
+    )
+    0 100% / 100% var(--dot) no-repeat;
+}
+
+.outline summary::-webkit-details-marker {
+  display: none;
+}
+
+.outline summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.outline summary::before,
+.outline a::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-inline: 2px;
+  box-shadow: 0 0 0 var(--line) var(--ink);
+}
+
+.outline summary[data-current]::before,
+.outline a[aria-current='true']::before {
+  background: var(--accent);
+}
+
+.now {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.count {
+  flex: none;
+  color: var(--muted);
+  font-weight: var(--medium);
+}
+
+.plus,
+.minus {
+  font-size: 14px;
+}
+
+.minus,
+.outline details[open] .plus {
+  display: none;
+}
+
+.outline details[open] .minus {
+  display: block;
+}
+
+.outline ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--small);
+  line-height: 1.8;
+  font-weight: var(--medium);
+}
+
+.outline a {
+  display: flex;
+  gap: 0.8em;
+  text-decoration: none;
+}
+
+.outline a::before {
+  margin-top: 0.55em;
+}
+
+.outline a[aria-current='true'] {
+  font-weight: var(--bold);
+}
+
+.outline a:hover::before,
+.outline a:focus-visible::before {
+  box-shadow: 0 0 0 var(--line) var(--on-accent);
+}
+
+.outline details ol {
+  position: absolute;
+  top: calc(100% + var(--notch));
+  inset-inline: calc(var(--edge) + var(--notch));
+  max-height: calc(100vh - 110px);
+  padding: 6px 0;
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow:
+    0 calc(-1 * var(--notch)) 0 var(--ink),
+    0 var(--notch) 0 var(--ink),
+    calc(-1 * var(--notch)) 0 0 var(--ink),
+    var(--notch) 0 0 var(--ink);
+}
+
+.outline details a {
+  padding: 9px 14px;
+}
+
+.margin {
+  display: none;
+}
+
+:global(.prose h2) {
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 1199.98px) {
+  .outline[data-stuck] {
+    padding-bottom: 4px;
+    color: var(--code-ink);
+    background: linear-gradient(var(--code-paper), var(--code-paper)) 0 0 / 100%
+      calc(100% - 4px) no-repeat var(--paper);
+  }
+
+  .outline[data-stuck] summary {
+    min-height: 62px;
+    padding: 0;
+    background: none;
+  }
+
+  .outline[data-stuck] summary::before {
+    box-shadow: 0 0 0 var(--line) var(--code-ink);
+  }
+
+  .outline[data-stuck] .count {
+    color: var(--code-comment);
+  }
+
+  .outline[data-stuck] summary:focus-visible {
+    outline-color: var(--code-ink);
+  }
+}
+
+/* If you make --page wider, raise 1200px by the same amount. */
+@media (min-width: 1200px) {
+  .outline {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(100% + 3rem);
+    width: 230px;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .outline details {
+    display: none;
+  }
+
+  .margin {
+    display: block;
+    position: sticky;
+    top: 3.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+  }
+
+  .label {
+    margin: 0 0 0.75rem;
+    padding-bottom: calc(var(--dot) + 0.5rem);
+    font-size: var(--small);
+    line-height: 1.7;
+    font-weight: var(--semibold);
+    background: repeating-linear-gradient(
+        270deg,
+        var(--ink) 0 var(--dot),
+        transparent var(--dot) calc(2 * var(--dot))
+      )
+      0 100% / 100% var(--dot) no-repeat;
+  }
+
+  .margin a {
+    padding: 0.4em 0;
+  }
+
+  :global(.prose h2) {
+    scroll-margin-top: 24px;
+  }
+}
+
+@media (hover: hover) {
+  .outline summary:hover .now {
+    text-decoration: underline;
+    text-decoration-thickness: var(--line);
+    text-underline-offset: 0.36em;
+  }
+}

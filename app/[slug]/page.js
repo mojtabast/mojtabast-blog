@@ -44,16 +44,16 @@ export default async function PostPage({ params }) {
 
   let body
   if (post.format === 'mdx') {
-    const Content = await compileMdx(post.source, post.folder)
+    const { Content } = await compileMdx(post.source, post.folder)
     body = (
-      <div className="post-body">
+      <article className="prose">
         <Content components={mdxComponents} />
-      </div>
+      </article>
     )
   } else {
     body = (
-      <div
-        className="post-body"
+      <article
+        className="prose"
         dangerouslySetInnerHTML={{ __html: post.html }}
       />
     )
@@ -62,11 +62,9 @@ export default async function PostPage({ params }) {
   return (
     <>
       <Navigation />
-      <div className="page-content">
-        <Post data={post} isFull>
-          {body}
-        </Post>
-      </div>
+      <Post data={post} isFull>
+        {body}
+      </Post>
       <Footer />
     </>
   )

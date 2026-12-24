@@ -1,7 +1,7 @@
-import Link from 'next/link'
-
-import { site } from '@/lib/site'
+import Arrow from '@/components/Arrow'
 import ThemeSwitch from '@/components/ThemeSwitch'
+import { externalLinkProps } from '@/lib/arrow'
+import { site } from '@/lib/site'
 import styles from './Footer.module.css'
 
 const Footer = () => {
@@ -9,43 +9,25 @@ const Footer = () => {
     <footer className={styles.footer}>
       <ul>
         <li>
-          <Link href="/">وبلاگ</Link>
-        </li>
-        <li>
-          <a
-            href="https://github.com/mojtabast"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="https://github.com/mojtabast" {...externalLinkProps()}>
             گیت‌هاب
+            <Arrow />
           </a>
         </li>
         <li>
-          <a
-            href="https://twitter.com/mojtabast"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            توییتر
+          <a href="https://www.youtube.com/@mojtabast" {...externalLinkProps()}>
+            یوتیوب
+            <Arrow />
           </a>
         </li>
         <li>
-          <a
-            href={site.social.mastodonUrl}
-            target="_blank"
-            rel="me noopener noreferrer"
-          >
+          <a href={site.social.mastodonUrl} {...externalLinkProps('me')}>
             ماستودون
+            <Arrow />
           </a>
         </li>
         <li>
-          <a
-            href="https://01.mojtabast.com/rss.xml"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            RSS
-          </a>
+          <a href={`${site.siteUrl}/rss.xml`}>RSS</a>
         </li>
       </ul>
       <ThemeSwitch />

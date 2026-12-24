@@ -1,49 +1,69 @@
 :root {
-  --container-width: 700px;
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #0b0b0b);
+  --ink: light-dark(#0b0b0b, #f4f4f4);
+  --muted: light-dark(#5c5c5c, #a6a6a6);
+  --tint: light-dark(#efefef, #262626);
+  /* --code-*: the outline bar, not code blocks */
+  --code-paper: light-dark(#0b0b0b, #1c1c1c);
+  --code-ink: #ffffff;
+  --code-comment: #a6a6a6;
+  --accent: #ffd800;
+  --on-accent: #0b0b0b;
 
-  --bg: #fff;
-  --text: #000;
-  --text-muted: #777;
-  --text-subtle: #555;
-  --border: #eee;
-  --accent: #dc2a2a;
-  --accent-hover: #aa0000;
-  --callout-bg: #fdf3f3;
-  --inlineCode-bg: rgba(115, 125, 140, 0.17);
-  --inlineCode-text: #000;
-  --logo-filter: none;
-  color-scheme: light;
+  --font-text: var(--font-vazirmatn), 'Vazirmatn', Tahoma, sans-serif;
+  --font-code: var(--font-jetbrains-mono), 'JetBrains Mono', Menlo, monospace;
+
+  --page: 36.5rem; /* keep at --text x 32.4 */
+
+  --text: 1.125rem;
+  --small: 0.9375rem;
+  --brand: 1.1875rem;
+  --list-title: 1.375rem;
+  --post-title: 2.125rem;
+  --h2: 1.5rem;
+  --h3: 1.1875rem;
+
+  --text-leading: 1.95;
+  --list-title-leading: 1.8;
+  --post-title-leading: 1.6;
+
+  --regular: 400;
+  --medium: 500;
+  --semibold: 600;
+  --bold: 800;
+  --black: 900;
+
+  --edge: 1.5rem;
+  --post-gap: 3rem;
+  --under-header: 5rem;
+  --flow: calc(1.3 * var(--text));
+  --heading-space: calc(2.6 * var(--text));
+  --heading-gap: calc(0.6 * var(--text));
+  --list-gap: calc(0.35 * var(--text));
+
+  --dot: 6px;
+  --notch: 5px;
+  --line: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #15171a;
-    --text: #e4e4e4;
-    --text-muted: #9a9a9a;
-    --text-subtle: #a8a8a8;
-    --border: #2c2f33;
-    --accent: #ff6b6b;
-    --accent-hover: #ff9b9b;
-    --callout-bg: #2a1d1f;
-    --inlineCode-bg: rgba(140, 150, 165, 0.2);
-    --inlineCode-text: #e4e4e4;
-    --logo-filter: invert(1);
-    color-scheme: dark;
+@media (max-width: 760px) {
+  :root {
+    --text: 1.0625rem;
+    --list-title: 1.3125rem;
+    --post-title: 1.75rem;
+    --h2: 1.375rem;
+    --h3: 1.125rem;
+    --post-gap: 2.375rem;
+    --under-header: 3rem;
   }
 }
 
-:root[data-theme='dark'] {
-  --bg: #15171a;
-  --text: #e4e4e4;
-  --text-muted: #9a9a9a;
-  --text-subtle: #a8a8a8;
-  --border: #2c2f33;
-  --accent: #ff6b6b;
-  --accent-hover: #ff9b9b;
-  --callout-bg: #2a1d1f;
-  --inlineCode-bg: rgba(140, 150, 165, 0.2);
-  --inlineCode-text: #e4e4e4;
-  --logo-filter: invert(1);
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
   color-scheme: dark;
 }
 
@@ -54,50 +74,209 @@
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  direction: rtl;
-  text-align: right;
-  padding: 0;
-  margin: 0;
-  line-height: 1.7;
-  font-family: var(--font-vazirmatn), sans-serif;
   box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 3.5rem max(var(--edge), calc((100% - var(--page)) / 2)) 4rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: var(--regular) var(--text) / var(--text-leading) var(--font-text);
+}
+
+::selection {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
-  text-decoration: none;
-  color: var(--text);
-}
-p {
-  margin-top: 0;
-  margin-bottom: 2rem;
-}
-h1 {
-  font-size: 33px;
-}
-h2 {
-  font-size: 26px;
-  margin-top: 64px;
-  margin-bottom: 16px;
-}
-h3 {
-  font-size: 20px;
-  margin-top: 64px;
-  margin-bottom: 12px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.36em;
 }
 
-h4 {
-  font-size: 16px;
-  margin-top: 64px;
-  margin-bottom: 8px;
+a:hover,
+a:focus-visible {
+  color: var(--on-accent);
+  background: var(--accent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-.page-content {
-  padding: 1rem;
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
-.gatsby-highlight {
+.arrow {
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline: 0.3em 0.05em;
+  vertical-align: 0.1em;
+  overflow: visible;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.7;
+  shape-rendering: crispEdges;
+}
+
+[dir='rtl'] .arrow {
+  transform: scaleX(-1);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1em 0.7em;
+  color: var(--muted);
+  font-size: var(--small);
+  line-height: 1.7;
+  font-weight: var(--medium);
+}
+
+.meta > * + *::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: 0.7em;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+.prose {
+  margin-bottom: 3rem;
+}
+
+/* Blocks only set their own margins and rely on collapsing; no sibling selectors. */
+.prose :is(p, ul, ol, blockquote, figure, table) {
+  margin: 0 0 var(--flow);
+}
+
+.prose :is(h2, h3, h4) {
+  margin: var(--heading-space) 0 var(--heading-gap);
+  font-weight: var(--bold);
+  text-wrap: balance;
+}
+
+.prose h2 {
+  font-size: var(--h2);
+  line-height: 1.65;
+}
+
+.prose h3 {
+  font-size: var(--h3);
+  line-height: 1.7;
+}
+
+.prose h4 {
+  font-size: var(--text);
+  line-height: var(--text-leading);
+}
+
+.prose strong {
+  font-weight: var(--bold);
+}
+
+.prose ul,
+.prose ol {
+  padding: 0;
+  list-style: none;
+}
+
+.prose li {
+  position: relative;
+  margin: 0 0 var(--list-gap);
+  padding-inline-start: 1.7em;
+}
+
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.2em;
+  top: 0.78em;
+  width: 0.48em;
+  height: 0.48em;
+  background: var(--accent);
+  box-shadow: 0 0 0 var(--line) var(--ink);
+}
+
+.prose ol {
+  counter-reset: item;
+}
+
+.prose ol > li {
+  counter-increment: item;
+}
+
+.prose ol > li::before {
+  content: counter(item, persian);
+  position: absolute;
+  inset-inline-start: 0.1em;
+  font-weight: var(--bold);
+}
+
+.prose:lang(en) ol > li::before {
+  content: counter(item);
+}
+
+.prose blockquote {
+  padding-inline-start: 1.7em;
+  font-weight: var(--medium);
+  background: repeating-linear-gradient(
+      180deg,
+      var(--ink) 0 var(--dot),
+      transparent var(--dot) calc(2 * var(--dot))
+    )
+    100% 0 / var(--dot) 100% no-repeat;
+}
+
+[dir='ltr'] .prose blockquote {
+  background-position-x: 0;
+}
+
+.prose hr {
+  width: calc(7 * var(--dot));
+  height: var(--dot);
+  margin: calc(2 * var(--flow)) auto;
+  border: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 var(--dot),
+    transparent var(--dot) calc(3 * var(--dot))
+  );
+}
+
+:not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font: 500 0.84em / 1.4 var(--font-code);
+}
+
+.prose :not(pre) > code {
+  padding: 0.16em 0.4em;
+  background: var(--tint);
+}
+
+/* One shadow per side, so the corners stay empty. */
+.prose figure {
+  --frame: var(--ink);
+  margin-inline: var(--notch);
+  overflow-x: auto;
+  box-shadow:
+    0 calc(-1 * var(--notch)) 0 var(--frame),
+    0 var(--notch) 0 var(--frame),
+    calc(-1 * var(--notch)) 0 0 var(--frame),
+    var(--notch) 0 0 var(--frame);
+}
+
+.code-block {
   border-radius: 10px;
   background: #011627;
   -webkit-overflow-scrolling: touch;
@@ -109,7 +288,7 @@ h4 {
 }
 
 @media (max-width: 700px) {
-  .gatsby-highlight {
+  .code-block {
     border-radius: 0;
   }
 }
@@ -118,8 +297,8 @@ h4 {
  * Code blocks. Token colors come from Shiki's night-owl theme (inline styles).
  * Layout based on copypasta from Remy Bach and Sarah Drasner.
  */
-.gatsby-highlight pre,
-.gatsby-highlight code {
+.code-block pre,
+.code-block code {
   font-family:
     Consolas,
     Menlo,
@@ -139,31 +318,23 @@ h4 {
   hyphens: none;
 }
 
-.gatsby-highlight pre {
+.code-block pre {
   overflow: auto;
   padding: 1.3125rem;
   float: left;
   min-width: 100%;
+  font-size: 1rem;
 }
 
 /* Text Selection colour */
-.gatsby-highlight pre::selection,
-.gatsby-highlight pre ::selection {
+.code-block pre::selection,
+.code-block pre ::selection {
   text-shadow: none;
   background: hsla(0, 0%, 100%, 0.15);
 }
 
-/* Inline code */
-:not(pre) > code {
-  border-radius: 0.3em;
-  background: var(--inlineCode-bg);
-  color: var(--inlineCode-text);
-  padding: 0.25rem 0.25rem;
-  white-space: normal;
-}
-
 /* Lines marked with ```lang{1,3-5} */
-.gatsby-highlight .line.highlighted {
+.code-block .line.highlighted {
   background-color: hsla(207, 95%, 15%, 1);
   display: inline-block;
   width: calc(100% + 2.625rem);
@@ -172,4 +343,21 @@ h4 {
   padding-right: 1em;
   padding-left: 0.75em;
   border-left: 0.25em solid #ffa7c4;
+}
+
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .prose img.wide {
+    width: 640px;
+    max-width: none;
+  }
 }

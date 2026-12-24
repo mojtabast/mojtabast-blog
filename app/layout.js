@@ -1,5 +1,5 @@
 import { GoogleTagManager } from '@next/third-parties/google'
-import { Vazirmatn } from 'next/font/google'
+import { JetBrains_Mono, Vazirmatn } from 'next/font/google'
 
 import { site } from '@/lib/site'
 import { themeInitScript } from '@/lib/theme'
@@ -36,12 +36,19 @@ const vazirmatn = Vazirmatn({
   variable: '--font-vazirmatn',
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: '500',
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
+})
+
 export default function RootLayout({ children }) {
   return (
     <html
       lang="fa"
       dir="rtl"
-      className={vazirmatn.variable}
+      className={`${vazirmatn.variable} ${jetbrainsMono.variable}`}
       // The theme script sets data-theme before React hydrates.
       suppressHydrationWarning
     >
