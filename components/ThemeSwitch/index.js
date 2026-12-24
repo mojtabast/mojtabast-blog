@@ -6,9 +6,9 @@ import { THEME_STORAGE_KEY } from '@/lib/theme'
 import styles from './ThemeSwitch.module.css'
 
 const OPTIONS = [
-  { value: 'system', label: 'سیستم', icon: MonitorIcon },
-  { value: 'light', label: 'روشن', icon: SunIcon },
-  { value: 'dark', label: 'تاریک', icon: MoonIcon },
+  { value: 'system', label: 'سیستم' },
+  { value: 'light', label: 'روشن' },
+  { value: 'dark', label: 'تاریک' },
 ]
 
 const listeners = new Set()
@@ -53,46 +53,18 @@ export default function ThemeSwitch() {
 
   return (
     <div className={styles.switch} role="group" aria-label="پوسته">
-      {OPTIONS.map(({ value, label, icon: Icon }) => (
+      {OPTIONS.map(({ value, label }) => (
         <button
           key={value}
           type="button"
           className={styles.option}
           data-value={value}
-          aria-label={label}
-          title={label}
           aria-pressed={theme === null ? undefined : theme === value}
           onClick={() => setTheme(value)}
         >
-          <Icon />
+          {label}
         </button>
       ))}
     </div>
-  )
-}
-
-function SunIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
-  )
-}
-
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </svg>
-  )
-}
-
-function MonitorIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2" y="3" width="20" height="14" rx="2" />
-      <path d="M8 21h8M12 17v4" />
-    </svg>
   )
 }

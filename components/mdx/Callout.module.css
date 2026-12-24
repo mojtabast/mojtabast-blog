@@ -1,9 +1,7 @@
 .callout {
-  border-right: 4px solid var(--accent);
-  background: var(--callout-bg);
+  margin: 0 0 var(--flow);
   padding: 1rem 1.25rem;
-  border-radius: 6px;
-  margin-bottom: 2rem;
+  background: var(--tint);
 }
 
 .callout > :last-child {

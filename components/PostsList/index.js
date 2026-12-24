@@ -1,12 +1,13 @@
 import Post from '../Post'
+import styles from './PostsList.module.css'
 
 const PostsList = ({ posts }) => {
   return (
-    <section>
+    <main className={styles.posts}>
       {posts.map((post) => (
         <Post key={post.slug} isFull={false} data={post} />
       ))}
-    </section>
+    </main>
   )
 }
 

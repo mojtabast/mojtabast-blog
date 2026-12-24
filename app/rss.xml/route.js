@@ -7,6 +7,7 @@ export const dynamic = 'force-static'
 
 const absolutize = (html) =>
   html
+    .replace(/<svg class="arrow"[\s\S]*?<\/svg>/g, '')
     .replace(/href="\//g, `href="${site.siteUrl}/`)
     .replace(/src="\//g, `src="${site.siteUrl}/`)
 
@@ -20,7 +21,7 @@ export async function GET() {
     link: site.siteUrl,
     language: 'fa',
     favicon: `${site.siteUrl}/icon.png`,
-    copyright: `© ${site.title}`,
+    copyright: `© ${site.name}`,
     updated: posts.length ? parseDate(posts[0].date) : undefined,
   })
 
